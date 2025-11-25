@@ -1,0 +1,203 @@
+body {
+    font-family: 'Arial', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    background-color: #f0f4f8;
+    color: #333;
+}
+
+.score-board-container {
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    width: 90%;
+    max-width: 800px;
+}
+
+h1 {
+    color: #0056b3;
+    margin-bottom: 30px;
+}
+
+.score-board {
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-start;
+    gap: 20px;
+}
+
+.team-score {
+    flex: 1;
+    padding: 20px;
+    border-radius: 8px;
+    background-color: #e9ecef;
+    transition: transform 0.3s ease;
+}
+
+.team-score:hover {
+    transform: translateY(-5px);
+}
+
+/* Estilo para o Time com o Saque */
+.team-score.serving {
+    box-shadow: 0 0 15px rgba(255, 193, 7, 0.7);
+    border: 3px solid #ffc107;
+}
+
+.team-score input[type="text"] {
+    width: 90%;
+    padding: 8px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    text-align: center;
+    font-size: 1.2em;
+    font-weight: bold;
+}
+
+.score-display, .set-display {
+    margin-bottom: 15px;
+    padding: 10px 0;
+    border-bottom: 1px solid #ddd;
+}
+
+.label {
+    font-size: 0.9em;
+    color: #6c757d;
+    margin: 0;
+}
+
+.points {
+    font-size: 4em;
+    font-weight: bold;
+    color: #dc3545;
+    display: block;
+}
+
+.sets-won {
+    font-size: 2.5em;
+    font-weight: bold;
+    color: #28a745;
+    display: block;
+}
+
+.saque-indicator {
+    background-color: #ffc107;
+    color: #333;
+    padding: 5px;
+    border-radius: 4px;
+    margin: 10px auto;
+    width: 80px;
+    font-weight: bold;
+    visibility: hidden; /* Inicialmente escondido */
+}
+
+.team-score.serving .saque-indicator {
+    visibility: visible; /* Mostra apenas no time com saque */
+}
+
+.controls button {
+    padding: 10px 15px;
+    margin: 5px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.2s;
+}
+
+.btn-add {
+    background-color: #28a745;
+    color: white;
+}
+
+.btn-add:hover {
+    background-color: #1e7e34;
+}
+
+.btn-sub {
+    background-color: #dc3545;
+    color: white;
+}
+
+.btn-sub:hover {
+    background-color: #bd2130;
+}
+
+.separator {
+    text-align: center;
+    padding-top: 50px;
+}
+
+.separator span {
+    font-size: 1.5em;
+    font-weight: bold;
+    color: #0056b3;
+}
+
+.game-controls {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px dashed #ccc;
+}
+
+.game-controls button {
+    padding: 10px 20px;
+    margin: 0 10px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1em;
+    font-weight: bold;
+}
+
+.btn-reset {
+    background-color: #17a2b8;
+    color: white;
+}
+
+.btn-reset:hover {
+    background-color: #138496;
+}
+
+.btn-reset-full {
+    background-color: #6c757d;
+    color: white;
+}
+
+.btn-reset-full:hover {
+    background-color: #5a6268;
+}
+
+.message {
+    font-size: 1.2em;
+    font-weight: bold;
+    color: #dc3545;
+    margin-bottom: 15px;
+    min-height: 25px; /* Para evitar o "salto" do layout */
+}
+
+/* Media Queries para responsividade */
+@media (max-width: 600px) {
+    .score-board {
+        flex-direction: column;
+    }
+
+    .separator {
+        display: none; /* Esconde o separador vertical em telas pequenas */
+    }
+
+    .team-score {
+        width: 100%;
+        margin-bottom: 15px;
+    }
+
+    .points {
+        font-size: 3.5em;
+    }
+}

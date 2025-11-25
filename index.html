@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Placar de Vôlei</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="score-board-container">
+        <h1>🏐 Placar de Vôlei 🏐</h1>
+        <div class="score-board">
+            
+            <div class="team-score" id="teamA">
+                <input type="text" id="nameA" value="Time A" placeholder="Nome do Time A">
+                <div class="score-display">
+                    <p class="label">Pontos</p>
+                    <span id="scoreA" class="points">0</span>
+                </div>
+                <div class="set-display">
+                    <p class="label">Sets</p>
+                    <span id="setsA" class="sets-won">0</span>
+                </div>
+                <div class="saque-indicator" id="saqueA">Saque</div>
+                <div class="controls">
+                    <button class="btn-add" onclick="addPoint('A')">+ Ponto</button>
+                    <button class="btn-sub" onclick="subPoint('A')">- Ponto</button>
+                </div>
+            </div>
+
+            <div class="separator">
+                <span id="sets-total">Melhor de 5 Sets</span>
+            </div>
+
+            <div class="team-score" id="teamB">
+                <input type="text" id="nameB" value="Time B" placeholder="Nome do Time B">
+                <div class="score-display">
+                    <p class="label">Pontos</p>
+                    <span id="scoreB" class="points">0</span>
+                </div>
+                <div class="set-display">
+                    <p class="label">Sets</p>
+                    <span id="setsB" class="sets-won">0</span>
+                </div>
+                <div class="saque-indicator" id="saqueB">Saque</div>
+                <div class="controls">
+                    <button class="btn-add" onclick="addPoint('B')">+ Ponto</button>
+                    <button class="btn-sub" onclick="subPoint('B')">- Ponto</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="game-controls">
+            <p id="gameMessage" class="message"></p>
+            <button class="btn-reset" onclick="resetSet()">Reiniciar Set</button>
+            <button class="btn-reset-full" onclick="resetGame()">Reiniciar Jogo</button>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
